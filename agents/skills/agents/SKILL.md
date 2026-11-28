@@ -49,7 +49,7 @@ agent = client.conversational_ai.agents.create(
             "language": "en",
             "prompt": {
                 "prompt": "You are a helpful assistant. Be concise and friendly.",
-                "llm": "gemini-2.0-flash",
+                "llm": "gemini-3.5-flash",
                 "temperature": 0.7
             }
         },
@@ -72,7 +72,7 @@ const agent = await client.conversationalAi.agents.create({
       language: "en",
       prompt: {
         prompt: "You are a helpful assistant.",
-        llm: "gemini-2.0-flash",
+        llm: "gemini-3.5-flash",
         temperature: 0.7
       }
     },
@@ -87,7 +87,7 @@ The CLI reads `ELEVENLABS_API_KEY` from the environment automatically:
 
 ```bash
 elevenlabs agents create \
-  --json '{"name": "My Assistant", "conversation_config": {"agent": {"first_message": "Hello!", "language": "en", "prompt": {"prompt": "You are helpful.", "llm": "gemini-2.0-flash"}}, "tts": {"voice_id": "JBFqnCBsd6RMkjVDRZzb"}}}'
+  --json '{"name": "My Assistant", "conversation_config": {"agent": {"first_message": "Hello!", "language": "en", "prompt": {"prompt": "You are helpful.", "llm": "gemini-3.5-flash"}}, "tts": {"voice_id": "JBFqnCBsd6RMkjVDRZzb"}}}'
 ```
 
 ## Starting Conversations
@@ -171,9 +171,9 @@ function App({ signedUrl }: { signedUrl: string }) {
 
 | Provider | Models |
 |----------|--------|
-| OpenAI | `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.5`, `gpt-5.5-2026-04-23`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano`, `gpt-5.4-2026-03-05`, `gpt-5.4-mini-2026-03-17`, `gpt-5.4-nano-2026-03-17`, `gpt-4.1`, `gpt-4.1-mini`, `gpt-4o`, `gpt-4o-mini`, `gpt-4-turbo` |
-| Anthropic | `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-5`, `claude-opus-4-7`, `claude-opus-4-6`, `claude-sonnet-4-6`, `claude-sonnet-4`, `claude-haiku-4-5`, `claude-3-7-sonnet`, `claude-3-5-sonnet`, `claude-3-haiku` |
-| Google | `gemini-4-argon`, `gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.6-flash`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite-preview`, `gemini-3.1-pro-preview`, `gemini-3-pro-preview`, `gemini-3-flash-preview`, `gemini-2.5-flash`, `gemini-2.5-flash-lite`, `gemini-2.0-flash`, `gemini-2.0-flash-lite` |
+| OpenAI | `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.5`, `gpt-5.5-2026-04-23`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano`, `gpt-5.4-2026-03-05`, `gpt-5.4-mini-2026-03-17`, `gpt-5.4-nano-2026-03-17`, `gpt-4.1`, `gpt-4.1-mini`, `gpt-4o`, `gpt-4o-mini` |
+| Anthropic | `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-5`, `claude-opus-4-7`, `claude-opus-4-6`, `claude-sonnet-4-6`, `claude-haiku-4-5` |
+| Google | `gemini-4-argon`, `gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.6-flash`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite-preview`, `gemini-3.1-pro-preview`, `gemini-3-pro-preview`, `gemini-3-flash-preview`, `gemini-2.5-flash`, `gemini-2.5-flash-lite` |
 | ElevenLabs | `glm-52`, `deepseek-v41-flash`, `glm-45-air-fp8`, `qwen3-30b-a3b`, `qwen36-35b-a3b`, `qwen35-35b-a3b`, `qwen35-397b-a17b`, `nemotron-35-super-vl-nvfp4`, `gpt-oss-120b` |
 | Custom | `custom-llm` (bring your own endpoint) |
 
@@ -209,7 +209,7 @@ Workspace environment variables can resolve per-environment server tool URLs, he
 ```python
 "prompt": {
     "prompt": "You are a helpful assistant that can check the weather.",
-    "llm": "gemini-2.0-flash",
+    "llm": "gemini-3.5-flash",
     "tools": [
         # Webhook: server-side API call
         {"type": "webhook", "name": "get_weather", "description": "Get weather",
@@ -299,6 +299,43 @@ No-auth APIs useful for prototypes (URLs must be HTTPS):
 | `search_wikipedia` | `https://en.wikipedia.org/api/rest_v1/page/summary/{topic}` | Topic summary |
 | `get_exchange_rate` | `https://open.er-api.com/v6/latest/{base_currency}` | FX rates |
 
+### Build Tools in Code
+
+The Python and JavaScript SDKs include a tool builder (`Tool`, `Schema`, `Header`, and `SystemTool`; imported from `elevenlabs.agent_tools` in Python and from the package root in JavaScript) that produces the request for `tools.create()` and `tools.update()`. Start with `Tool.webhook(name, description)`, `Tool.client(name, description)`, or a `SystemTool` constructor, then chain calls such as `get()`/`post()`, `path_param()`/`pathParam()`, `body()`, `header()`, and `assign()`. Every literal parameter needs exactly one value source: `describe()` (the LLM fills it), `from_variable()`/`fromVariable()`, `constant()`, `system_provided()`/`systemProvided()`, or `omit()`. `build()` checks the whole tool and raises one `ToolValidationError` listing every problem. Reference: [Tools as code](https://elevenlabs.io/docs/eleven-agents/customization/agents-as-code/tools).
+
+```python
+from elevenlabs import ElevenLabs
+from elevenlabs.agent_tools import Header, Schema, Tool
+
+client = ElevenLabs()
+
+get_order = (
+    Tool.webhook("get_order", "Look up an order by the number the caller gives")
+    .get("https://api.example.com/orders/{order_id}")
+    .path_param("order_id", Schema.string().describe("The order number, e.g. A-1042"))
+    .header("Authorization", Header.secret("sec_orders_api"))
+    .assign("order_status", "order.status")
+)
+
+tool = client.conversational_ai.tools.create(request=get_order.build())
+```
+
+```javascript
+import { ElevenLabsClient, Header, Schema, Tool } from "@elevenlabs/elevenlabs-js";
+
+const client = new ElevenLabsClient();
+
+const getOrder = Tool.webhook("get_order", "Look up an order by the number the caller gives")
+  .get("https://api.example.com/orders/{order_id}")
+  .pathParam("order_id", Schema.string().describe("The order number, e.g. A-1042"))
+  .header("Authorization", Header.secret("sec_orders_api"))
+  .assign("order_status", "order.status");
+
+const tool = await client.conversationalAi.tools.create(getOrder.build());
+```
+
+Attach the created tool with `tool_ids`; for system tools, `build_config()` / `buildConfig()` returns the entry for `built_in_tools`. To edit an existing tool, load it with `Tool.from_response()` / `Tool.fromResponse()`, change it, and push it back with `tools.update()`. `to_json_string()` / `toJSONString()` and `Tool.from_json()` / `Tool.fromJSON()` store tools as JSON in version control.
+
 ## Workflows
 
 Route conversations through discrete steps with branching logic. Define under the agent's top-level `workflow` field. Reference: [Agent Workflows](https://elevenlabs.io/docs/eleven-agents/customization/agent-workflows).
@@ -379,6 +416,7 @@ Procedures live on an agent branch, and every write stages a per-user draft:
 | Operation | Call |
 |-----------|------|
 | List, create, read, update, discard, remove | `/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures...` (`procedures.*` and `procedures.drafts.*` in the SDKs) |
+| Set or clear visibility | `PATCH .../procedures/{procedure_id}/visibility` (`agents_update_procedure_visibility` in the hosted MCP server) |
 | Publish | `PATCH /v1/convai/agents/{agent_id}?branch_id=...` (`agents.update`) |
 
 Semantics worth knowing before writing any of these calls:
@@ -391,6 +429,7 @@ Semantics worth knowing before writing any of these calls:
 - `content` is markdown for a `free_form` procedure, and a JSON-encoded object with a `steps` array for a `deterministic` one. The trigger is the top-level `trigger` field in both cases, not part of `content`. Serialize it; do not hand-escape quotes.
 - Use a Start procedure workflow node (`type: "start_procedure"`, `procedure_id: "<attached procedure ID>"`) to start either procedure type at a chosen point in the workflow graph without a trigger match. Free-form content loads and traversal continues in the same turn; a structured procedure runs before the node's outgoing edges are evaluated. Connect workflow edges to the Start procedure node. Use a `sub_procedure` step to chain structured procedures.
 - A third `type`, `folder`, groups procedures in the dashboard. Folders carry no `content` or `trigger`; move a procedure into one with `POST .../procedures/{procedure_id}/move`.
+- Set `visibility` to control when the agent sees a procedure's trigger. If any condition on the procedure or its parent folders is false or can't be evaluated, the trigger stays out of the menu for that turn. Explicit starts can still run the procedure, and active procedures continue. See [Set or Clear Visibility](references/using-procedure-api.md#set-or-clear-visibility).
 - The agent keeps the five most recently started procedures in context. When more have been started, the content, inline tools, and knowledge base documents of the oldest free-form ones drop out of the prompt, although the procedures remain active. Keep procedures focused and use sub-procedures so that few are active at once.
 - Routing is driven by the `trigger` text, not the procedure name. Write concrete, non-overlapping triggers that cover the phrasings a user would actually say. The model sees only a numbered menu of triggers; it never sees procedure names or IDs.
 - To restrict the starting agent to selected procedures for one conversation, enable `platform_settings.overrides.enable_procedure_ids_from_client`, then pass their IDs as `procedure_ids` in conversation initiation data. An empty list disables all procedures for that starting agent. The same setting allows `start_procedure_ids`: up to five free-form procedures that start with the conversation, for when the user's task is already known (for example from an IVR choice or the page hosting the widget).
@@ -576,7 +615,7 @@ agent = client.conversational_ai.agents.get(agent_id="your-agent-id")
 client.conversational_ai.agents.update(agent_id="your-agent-id", name="New Name")
 client.conversational_ai.agents.update(agent_id="your-agent-id",
     conversation_config={
-        "agent": {"prompt": {"prompt": "New instructions", "llm": "claude-sonnet-4"}}
+        "agent": {"prompt": {"prompt": "New instructions", "llm": "claude-sonnet-4-6"}}
     })
 
 # Delete

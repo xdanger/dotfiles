@@ -6,9 +6,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/playwright-cli.git",
       "skillPath": "skills/playwright-cli/SKILL.md",
-      "skillFolderHash": "cc70f6e5f0cf42b82d3f72f6f1c3a4134694d518",
+      "skillFolderHash": "0cc4729ee620ed1deff6630aa439ace9c0980849",
       "installedAt": "2026-02-16T03:32:31.689Z",
-      "updatedAt": "2026-11-15T02:56:41.463Z"
+      "updatedAt": "2026-11-28T16:37:41.309Z",
+      "commit": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820"
     },
     "git-commit": {
       "source": "xdanger/skills",
@@ -349,9 +350,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
       "skillPath": "agents/SKILL.md",
-      "skillFolderHash": "adaa7e2f56de8c0419a808ecc3465d4753a01fb6",
+      "skillFolderHash": "5ed53af07c6731d4a6d3cc99c3eea4d69d7dbf09",
       "installedAt": "2026-09-30T01:04:06.997Z",
-      "updatedAt": "2026-11-16T07:10:37.492Z"
+      "updatedAt": "2026-11-28T16:37:42.352Z",
+      "commit": "f828f8ee766036225b64c618fac1202337f5b486"
     },
     "dubbing": {
       "source": "elevenlabs/skills",
@@ -376,9 +378,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
       "skillPath": "setup-api-key/SKILL.md",
-      "skillFolderHash": "4bc571f2d788b83e76c736394e29a8a5831068a0",
+      "skillFolderHash": "920e4a534e72b12e31190c56bf8b38e5339c3b84",
       "installedAt": "2026-09-30T01:04:07.000Z",
-      "updatedAt": "2026-10-20T18:05:38.544Z"
+      "updatedAt": "2026-11-28T16:37:42.394Z",
+      "commit": "f828f8ee766036225b64c618fac1202337f5b486"
     },
     "sound-effects": {
       "source": "elevenlabs/skills",
@@ -403,9 +406,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
       "skillPath": "speech-to-text/SKILL.md",
-      "skillFolderHash": "08fa0ea1a09125cd130185e9d10a071f47daa760",
+      "skillFolderHash": "1357522e4dbf17c0b8df54f822ce2f57020cca6f",
       "installedAt": "2026-09-30T01:04:07.002Z",
-      "updatedAt": "2026-11-15T02:56:42.678Z"
+      "updatedAt": "2026-11-28T16:37:42.473Z",
+      "commit": "f828f8ee766036225b64c618fac1202337f5b486"
     },
     "text-to-speech": {
       "source": "elevenlabs/skills",
@@ -448,9 +452,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
       "skillPath": "skills/cloudflare/SKILL.md",
-      "skillFolderHash": "600913aa4edcffe1cc389b8757b586979a13bc47",
+      "skillFolderHash": "6eb1e83fc674d5e52e56b61cf2873aa32eb44317",
       "installedAt": "2026-10-02T15:34:33.687Z",
-      "updatedAt": "2026-11-15T02:56:42.299Z"
+      "updatedAt": "2026-11-28T16:37:42.257Z",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a"
     },
     "cloudflare-email-service": {
       "source": "cloudflare/skills",
