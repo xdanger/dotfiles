@@ -66,6 +66,7 @@
 
 **Pull requests, merge, and cleanup**
 
+- Before opening a PR or marking a draft ready, run local `codex review` when `codex` CLI is available, and fix valid findings before pushing.
 - When creating a PR, add `xdanger` (GitHub user ID `7087`) as an assignee.
 - When opening a ready-for-review PR or marking a draft ready, request review from `apps/copilot-pull-request-reviewer`.
 - Reply to every inline review comment, even one that is not a real bug. Resolve addressed threads with the `resolveReviewThread` mutation via `gh api graphql`.
