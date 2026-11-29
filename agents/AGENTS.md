@@ -69,6 +69,7 @@
 - When creating a PR, add `xdanger` (GitHub user ID `7087`) as an assignee.
 - When opening a ready-for-review PR or marking a draft ready, request review from `apps/copilot-pull-request-reviewer`.
 - Reply to every inline review comment, even one that is not a real bug. Resolve addressed threads with the `resolveReviewThread` mutation via `gh api graphql`.
+- Before merging, wait until all CI checks and automated review bots finish (no pending bot reviewers in `reviewRequests`, no active `chatgpt-codex-connector` `EYES` reaction, and Codex Code + Security reviews not `running`).
 - Merge with a merge commit by default.
 - After a merge, unless the branch is long-lived, remove its worktree and fast-forward the local default branch to `origin`.
 
