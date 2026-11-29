@@ -293,9 +293,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/xdanger/skills.git",
       "skillPath": "skills/pr-shepherd/SKILL.md",
-      "skillFolderHash": "69053e922eeb9071982f8045b362b1c805772836",
+      "skillFolderHash": "168e35496824aef7c8cf9ed84b8fb95ee1bbc3a2",
       "installedAt": "2026-06-13T17:01:51.890Z",
-      "updatedAt": "2026-10-09T06:04:07.311Z"
+      "updatedAt": "2026-11-29T03:15:41.041Z",
+      "commit": "8cd8190d690b548488b2c8e53939f8585370abef"
     },
     "lark-apps": {
       "source": "open.feishu.cn",

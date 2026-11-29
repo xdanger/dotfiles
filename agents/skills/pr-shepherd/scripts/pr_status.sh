@@ -6,10 +6,13 @@
 #   - every check run has reached a terminal state (no QUEUED / IN_PROGRESS)
 #     and every status context is settled (no PENDING / EXPECTED);
 #   - no check is failing (FAILURE / ERROR / TIMED_OUT / CANCELLED / STALE);
+#   - no automated review bots are still running (pending requested Bot reviewers,
+#     active Codex EYES reaction, or Codex Code/Security review state "running");
 #   - every review thread is resolved or outdated (none left open);
 #   - the PR is MERGEABLE (no conflict, not behind base);
 #   - no *required* human approval is still outstanding;
-#   - coverage is complete (≤100 review threads and ≤100 checks — see truncation note).
+#   - coverage is complete (≤100 review threads, checks, review requests,
+#     reactions, and comments — see truncation note).
 #
 # Usage:
 #   pr_status.sh <pr-number>                # uses the repo of the cwd
@@ -22,10 +25,11 @@
 #   0 GREEN   10 WAITING_CI   20 NEEDS_WORK   30 BLOCKED_HUMAN
 #   40 NOT_ELIGIBLE (draft/closed)   50 ERROR
 #
-# Coverage cap: the GraphQL query fetches the first 100 review threads and first
-# 100 checks (GitHub's per-page max). If a PR exceeds either, the result is
-# flagged `truncated`, a warning is emitted to stderr, and the verdict is held
-# back from GREEN — the cap is surfaced, never silent.
+# Coverage cap: the GraphQL query fetches up to 100 items per connection
+# (review threads, checks, review requests, reactions, and latest comments —
+# GitHub's per-page max). If a PR exceeds any cap, the result is flagged
+# `truncated`, a warning is emitted to stderr, and the verdict is held back
+# from GREEN — the cap is surfaced, never silent.
 set -euo pipefail
 
 die() {
@@ -62,6 +66,29 @@ query($owner:String!,$repo:String!,$pr:Int!){
       number title isDraft state
       mergeable mergeStateStatus reviewDecision
       headRefName baseRefName
+      reviewRequests(first:100){
+        pageInfo{ hasNextPage }
+        nodes{
+          requestedReviewer{
+            __typename
+            ... on Bot{ login }
+          }
+        }
+      }
+      reactions(first:100){
+        pageInfo{ hasNextPage }
+        nodes{
+          content
+          user{ login }
+        }
+      }
+      comments(last:100){
+        pageInfo{ hasPreviousPage }
+        nodes{
+          author{ login }
+          body
+        }
+      }
       reviewThreads(first:100){
         totalCount
         pageInfo{ hasNextPage }
@@ -94,7 +121,10 @@ result="$(echo "$raw" | jq --arg owner "$owner" --arg repo "$repo" '
   | ($pr.commits.nodes[0].commit.statusCheckRollup.contexts.nodes // []) as $ctx
   | ($pr.reviewThreads.nodes // []) as $threads
   | (($pr.reviewThreads.pageInfo.hasNextPage // false)
-     or ($pr.commits.nodes[0].commit.statusCheckRollup.contexts.pageInfo.hasNextPage // false)) as $truncated
+     or ($pr.commits.nodes[0].commit.statusCheckRollup.contexts.pageInfo.hasNextPage // false)
+     or ($pr.reviewRequests.pageInfo.hasNextPage // false)
+     or ($pr.reactions.pageInfo.hasNextPage // false)
+     or ($pr.comments.pageInfo.hasPreviousPage // false)) as $truncated
   | ($ctx | map(select(
       (.__typename=="CheckRun" and (.status=="QUEUED" or .status=="IN_PROGRESS"))
       or (.__typename=="StatusContext" and (.state=="PENDING" or .state=="EXPECTED"))
@@ -105,6 +135,27 @@ result="$(echo "$raw" | jq --arg owner "$owner" --arg repo "$repo" '
     ))) as $failing
   | ($ctx | map(select(.__typename=="CheckRun" and .conclusion=="ACTION_REQUIRED"))) as $action
   | ($threads | map(select(.isResolved==false and .isOutdated==false))) as $unresolved
+  | (($pr.reviewRequests.nodes // [])
+      | map(.requestedReviewer | select(. != null and .__typename=="Bot" and (.login // "") != "") | .login)) as $pending_requested_bots
+  | (($pr.reactions.nodes // [])
+      | map(select(.content=="EYES" and ((.user.login // "") | IN("chatgpt-codex-connector","chatgpt-codex-connector[bot]"))))
+      | if length > 0 then ["chatgpt-codex-connector:eyes"] else [] end) as $codex_eyes
+  | ([ ($pr.comments.nodes // [])[]
+      | select((.author.login // "") | IN("chatgpt-codex-connector","chatgpt-codex-connector[bot]"))
+      | (.body // "")
+      | [ match("<!--\\s*codex-review-state:v1\\s+(.*?)\\s*-->"; "gs")
+          | .captures[0].string
+          | (try fromjson catch null)
+          | select(type == "object") ]
+      | .[]
+    ] | last // null
+    | if . == null then []
+      else [
+        (if ((.code_review | if type == "object" then .status else null end) == "running") then "chatgpt-codex-connector:code_review" else empty end),
+        (if ((.security_review | if type == "object" then .status else null end) == "running") then "chatgpt-codex-connector:security_review" else empty end)
+      ]
+      end) as $codex_running
+  | (($pending_requested_bots + $codex_eyes + $codex_running) | unique) as $pending_bots
   | ($pr.mergeStateStatus // "UNKNOWN") as $mss
   | ($pr.reviewDecision // null) as $rd
   | {
@@ -118,13 +169,14 @@ result="$(echo "$raw" | jq --arg owner "$owner" --arg repo "$repo" '
                 failing_runs: ($failing|map({name:(.name // .context),
                                 conclusion:(.conclusion // .state),
                                 url:(.detailsUrl // .targetUrl)})) },
+      reviewBots: { pending: ($pending_bots|length), pending_names: $pending_bots },
       reviewThreads: { total: ($threads|length), unresolved: ($unresolved|length),
                 open_threads: ($unresolved|map({threadId:.id, path:.path, line:.line,
                                 reply_to_comment_id:(.comments.nodes[0].databaseId),
                                 author:(.comments.nodes[0].author.login),
                                 snippet:((.comments.nodes[0].body // "")[0:140])})) },
       _e: {
-        pending: ($pending|length), failing: ($failing|length), unresolved: ($unresolved|length),
+        pending: ($pending|length), pending_bots: ($pending_bots|length), failing: ($failing|length), unresolved: ($unresolved|length),
         action_required: ($action|length),
         conflict: ($pr.mergeable=="CONFLICTING"),
         behind: ($mss=="BEHIND"),
@@ -149,19 +201,16 @@ result="$(echo "$raw" | jq --arg owner "$owner" --arg repo "$repo" '
       elif ($pr.state!="OPEN") then "NOT_ELIGIBLE"
       elif (._e.failing>0 or ._e.unresolved>0 or ._e.conflict or ._e.behind or ._e.truncated) then "NEEDS_WORK"
       elif (._e.approval_outstanding or ._e.action_required>0) then "BLOCKED_HUMAN"
-      elif (._e.pending>0 or ._e.mergeable_unknown) then "WAITING_CI"
+      elif (._e.pending>0 or ._e.pending_bots>0 or ._e.mergeable_unknown) then "WAITING_CI"
       elif ._e.protection_blocked then "BLOCKED_HUMAN"
       else "GREEN" end )
   | del(._e)
 ')" || die "could not evaluate PR state"
 printf '%s\n' "$result"
 
-# loud, not silent: if either connection hit the 100 cap, GREEN can't be trusted
-if echo "$raw" | jq -e '
-  (.data.repository.pullRequest.reviewThreads.pageInfo.hasNextPage // false)
-  or (.data.repository.pullRequest.commits.nodes[0].commit.statusCheckRollup.contexts.pageInfo.hasNextPage // false)
-' >/dev/null; then
-  echo "warning: PR has >100 review threads or >100 checks; results truncated and verdict held back from GREEN. Add pagination for full coverage." >&2
+# loud, not silent: if any connection hit the 100 cap, GREEN can't be trusted
+if printf '%s\n' "$result" | jq -e '.truncated == true' >/dev/null; then
+  echo "warning: PR exceeded the 100-item GraphQL page cap on checks, review threads, review requests, reactions, or comments; results truncated and verdict held back from GREEN. Add pagination for full coverage." >&2
 fi
 
 # Derive the exit code from the emitted verdict, never a second gate calculation.

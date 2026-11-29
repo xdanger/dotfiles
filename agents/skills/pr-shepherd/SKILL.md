@@ -44,7 +44,8 @@ saved state.
 2. **Act on the verdict:**
    - `NOT_ELIGIBLE` — a draft follows the draft rule above; a closed PR is reported, never
      reopened implicitly.
-   - `WAITING_CI` — checks are queued/running or mergeability is computing. Don't
+   - `WAITING_CI` — checks are queued/running, automated review bots are still running, or
+     mergeability is computing. Don't
      poll-spin; run `scripts/wait_for_settle.sh <PR>`. It re-reads the full gate on an
      interval and returns once the verdict leaves `WAITING_CI`, so new failures, comments,
      and human gates surface while other checks still run. Choose a `--max-wait` that keeps
@@ -117,9 +118,11 @@ between iterations.
 
 ## Safety rails
 
-- GREEN is strict on purpose: every check finished and passed, every thread is resolved
-  or outdated, the PR is mergeable, and no required approval is outstanding. "All problems
-  addressed" is not green; never substitute a looser judgment.
+- GREEN is strict on purpose: every check finished and passed, no automated review bots
+  are still running (pending requested bots or Codex Code/Security reviews, enforced by
+  `pr_status.sh` as `WAITING_CI`), every thread is resolved or outdated, the PR is
+  mergeable, and no required approval is outstanding. "All problems addressed" is not
+  green; never substitute a looser judgment.
 - Never bypass human gates: no self-approval, no editing branch protection, no merging
   while `BLOCKED_HUMAN`.
 - Operate only on the PR's own head branch; never force-push a shared or long-lived
