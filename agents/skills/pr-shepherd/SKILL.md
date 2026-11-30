@@ -109,12 +109,22 @@ between iterations.
    integration branch (e.g. `main`, `master`, `develop`, `dev`, `staging`, `production`),
    `release/*`, `hotfix/*`, `support/*`, any protected branch, or one on the user's
    keep-list. If unsure, ask.
-4. **Local cleanup** (local runs only), from the primary worktree, never the one being
-   removed (§9): remove the head's worktree if it has one, `git branch -D` the head branch
-   (squash and rebase merges look unmerged to git), switch to the base branch,
-   `git pull --ff-only`, and `git worktree prune`.
-5. **Report:** the merge commit, what happened to each branch, and anything deliberately
-   left (a kept long-lived branch, a thread left open for the reviewer).
+4. **Local cleanup** (local runs only, §9): run from outside any worktree being removed
+   and `git fetch --prune`.
+   - **Disposable head:** confirm local `HEAD_REF` has no unpushed commits beyond the
+     merged PR (skip and report if it does); then remove its secondary worktree if any
+     (or switch off it once clean with `--no-overwrite-ignore` if checked out in the
+     primary/only worktree), `git branch -D` it (squash and rebase merges look unmerged
+     to git), and `git worktree prune`.
+   - **Base branch:** locate it with `git worktree list --porcelain`. If checked out in a
+     worktree (primary or secondary), fetch from the PR's base remote and fast-forward it
+     there only when clean (`--no-overwrite-ignore`); otherwise fast-forward its local ref
+     if present (`git fetch <base-remote> refs/heads/<base>:refs/heads/<base>`) without
+     disturbing the current worktree. If dirty or diverged (cannot `--ff-only`), skip
+     updating it and report why instead of failing cleanup.
+5. **Report:** the merge commit, what happened to each branch and worktree, and anything
+   skipped or left (a kept long-lived branch, an un-updated dirty or diverged base branch,
+   a local branch with unpushed commits, a thread left open for the reviewer).
 
 ## Safety rails
 

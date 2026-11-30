@@ -84,7 +84,7 @@ gh api repos/OWNER/REPO \
 
 ```bash
 gh pr merge <PR> --merge                                    # or --squash / --rebase
-gh pr view <PR> --json state,mergeCommit,isCrossRepository,headRepositoryOwner,headRepository
+gh pr view <PR> --json state,mergeCommit,headRefOid,isCrossRepository,headRepositoryOwner,headRepository
 gh api -X DELETE repos/HEAD_OWNER/HEAD_REPO/git/refs/heads/HEAD_REF   # skip for long-lived branches
 ```
 
@@ -97,19 +97,62 @@ rather than removing a same-named branch from the base repository.
 misbehaves when that branch is checked out in a worktree. In worktree flows, merge without
 it, delete the remote as above, and clean up locally per §9.
 
-## 9. Local cleanup — from the primary worktree, never the one being removed
+## 9. Local cleanup — from a worktree outside any worktree being removed
+
+Use `<wt>` outside `<head-worktree>` when removing a secondary worktree (typically the
+primary worktree); when `HEAD_REF` lives in the primary/only worktree, run in `<primary>`
+directly. Let `<base-remote>` be the remote matching the PR's base `OWNER/REPO` (`origin`
+in a normal clone, `upstream` in a fork clone; verify with `git remote -v`):
 
 ```bash
-git -C <primary> fetch --prune origin
-git -C <primary> worktree remove <head-worktree>   # --force only after verifying no unsaved changes
-git -C <primary> branch -D HEAD_REF                # -d refuses after squash/rebase merges
-git -C <primary> switch main                       # or the base branch
-git -C <primary> pull --ff-only origin main
-git -C <primary> worktree prune
+git -C <wt> worktree list --porcelain   # find where HEAD_REF and BASE_REF live
+git -C <wt> fetch --prune <base-remote>
 ```
 
-`-D` is safe here because §8 confirmed the PR is `MERGED`; a GREEN verdict alone only
-proves it was ready to merge.
+**Disposable head branch** (skip for long-lived branches, and for fork PRs where local
+`HEAD_REF` is absent or unrelated): confirm local `HEAD_REF` has no unpushed commits
+beyond the merged PR's `headRefOid` from §8 — if it does, leave the branch/worktree in
+place and report why:
+
+```bash
+git -C <wt> cat-file -e HEAD_OID^{commit} 2>/dev/null \
+  || git -C <wt> fetch <base-remote> refs/pull/<PR>/head
+
+# If HEAD_REF is in a secondary worktree (skip worktree remove if it has none):
+if git -C <wt> merge-base --is-ancestor refs/heads/HEAD_REF HEAD_OID; then
+  git -C <wt> worktree remove <head-worktree> \
+    && git -C <wt> branch -D HEAD_REF \
+    && git -C <wt> worktree prune
+fi
+```
+
+Use `--force` on `worktree remove` only after verifying no unsaved changes; `-d` refuses
+after squash/rebase merges, while `-D` is safe once §8 confirms `MERGED` and the ancestry
+check above succeeds (a GREEN verdict alone only proves it was ready to merge).
+
+If `HEAD_REF` is checked out in `<primary>` (primary or sole worktree) instead, run the
+same ancestry check, confirm no uncommitted changes in `<primary>`, switch `<primary>` off
+`HEAD_REF` with `--no-overwrite-ignore` (to `BASE_REF` if it exists locally and is not
+checked out elsewhere, otherwise
+`git -C <primary> fetch <base-remote> refs/heads/BASE_REF && git -C <primary> switch --no-overwrite-ignore --detach FETCH_HEAD`),
+then `git -C <primary> branch -D HEAD_REF`.
+
+**Base branch** (never `switch` another worktree just to pull `BASE_REF`; if dirty,
+colliding with an ignored/untracked file, or diverged, skip updating `BASE_REF` and
+report why rather than failing cleanup):
+
+```bash
+# Checked out in <base-wt> (primary or secondary):
+git -C <base-wt> fetch <base-remote> refs/heads/BASE_REF \
+  && [ "$(git -C <base-wt> symbolic-ref --quiet HEAD)" = "refs/heads/BASE_REF" ] \
+  && [ -z "$(git -C <base-wt> status --porcelain --untracked-files=no)" ] \
+  && git -C <base-wt> merge --ff-only --no-overwrite-ignore FETCH_HEAD
+
+# Not checked out anywhere (only if the local branch exists):
+if git -C <wt> show-ref --verify --quiet refs/heads/BASE_REF; then
+  git -C <wt> fetch <base-remote> refs/heads/BASE_REF:refs/heads/BASE_REF  # rejects non-ff without touching <wt>
+fi
+```
 
 ## 10. State values
 
