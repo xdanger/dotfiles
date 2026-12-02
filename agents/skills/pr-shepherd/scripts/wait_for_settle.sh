@@ -9,19 +9,24 @@ set -euo pipefail
 INTERVAL=10      # seconds between full-gate polls
 MAX_WAIT=1800    # cap on total wall-clock wait; resumable on timeout
 READ_TIMEOUT=60  # maximum per-read time, further clipped to the remaining budget
+WAIT_FOR_BOTS=0  # 1: hold on review-thread NEEDS_WORK while review bots/checks are pending
+WAIT_CHECKS=()   # optional pending check names to wait on alongside reviewBots
 
 usage() {
   cat >&2 <<'EOF'
 wait_for_settle.sh — poll the full PR gate until its verdict leaves WAITING_CI, then
 print that settled verdict JSON and exit with its code.
 
-Usage (same arg forms as pr_status.sh, plus two knobs):
+Usage (same arg forms as pr_status.sh, plus wait knobs):
   wait_for_settle.sh <pr-number>
   wait_for_settle.sh <owner/repo> <pr-number>
   wait_for_settle.sh <pr-url>
-  wait_for_settle.sh [--interval SECONDS] [--max-wait SECONDS] <pr...>
+  wait_for_settle.sh [--interval SECONDS] [--max-wait SECONDS] [--wait-for-bots] [--wait-check NAME]... <pr...>
 
-Defaults: --interval 10, --max-wait 1800. Exit code mirrors the settled verdict
+Defaults: --interval 10, --max-wait 1800. With --wait-for-bots (and optional repeatable
+--wait-check NAME for check-based reviewers), keep waiting when NEEDS_WORK only surfaces
+review threads (no ci_failing, merge_conflict, or coverage_truncated) while reviewBots
+or any named check is still pending. Exit code mirrors the settled verdict
 (0/20/30/40/50); exit 10 on wait-budget exhaustion (retain state before resuming).
 EOF
   exit "${1:-0}"
@@ -34,6 +39,9 @@ while [ $# -gt 0 ]; do
     --interval=*) INTERVAL="${1#*=}"; shift ;;
     --max-wait) MAX_WAIT="${2:?--max-wait needs a value}"; shift 2 ;;
     --max-wait=*) MAX_WAIT="${1#*=}"; shift ;;
+    --wait-for-bots) WAIT_FOR_BOTS=1; shift ;;
+    --wait-check) WAIT_FOR_BOTS=1; WAIT_CHECKS+=("${2:?--wait-check needs a value}"); shift 2 ;;
+    --wait-check=*) WAIT_FOR_BOTS=1; WAIT_CHECKS+=("${1#*=}"); shift ;;
     -h|--help) usage 0 ;;
     --) shift; while [ $# -gt 0 ]; do ARGS+=("$1"); shift; done ;;
     *) ARGS+=("$1"); shift ;;
@@ -47,6 +55,16 @@ case "$INTERVAL" in ''|*[!0-9]*) echo "wait_for_settle: --interval must be a non
 case "$MAX_WAIT" in ''|*[!0-9]*) echo "wait_for_settle: --max-wait must be a non-negative integer (got '$MAX_WAIT')" >&2; exit 50 ;; esac
 [ "$INTERVAL" -ge 1 ] || { echo "wait_for_settle: --interval must be >= 1" >&2; exit 50; }
 [ "$MAX_WAIT" -ge 1 ] || { echo "wait_for_settle: --max-wait must be >= 1; use pr_status.sh for a single state read" >&2; exit 50; }
+WAIT_CHECKS_JSON='[]'
+if [ "$WAIT_FOR_BOTS" = 1 ]; then
+  command -v jq >/dev/null 2>&1 || { echo "wait_for_settle: --wait-for-bots/--wait-check requires jq" >&2; exit 50; }
+  if [ "${#WAIT_CHECKS[@]}" -gt 0 ]; then
+    for check_name in "${WAIT_CHECKS[@]}"; do
+      [ -n "$check_name" ] || { echo "wait_for_settle: --wait-check requires a non-empty name" >&2; exit 50; }
+    done
+    WAIT_CHECKS_JSON="$(jq -cn '$ARGS.positional' --args "${WAIT_CHECKS[@]}")"
+  fi
+fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 STATUS="$SCRIPT_DIR/pr_status.sh"
@@ -96,6 +114,21 @@ read_gate() {
   return "$rc"
 }
 
+# With --wait-for-bots / --wait-check, keep waiting on review-thread NEEDS_WORK while
+# reviewBots or any named review check is in flight (unless ci_failing, merge_conflict, or
+# coverage_truncated surfaced).
+bots_still_pending() {
+  [ "$WAIT_FOR_BOTS" = 1 ] || return 1
+  printf '%s\n' "$1" | jq -e --argjson wait_checks "$WAIT_CHECKS_JSON" '
+    ((.blockers // []) | index("unresolved_review_threads") != null)
+    and (((.blockers // []) | any(. == "ci_failing" or . == "merge_conflict" or . == "coverage_truncated")) | not)
+    and (
+      ((.reviewBots.pending // 0) > 0)
+      or (((.checks.pending_names // []) as $pending | $wait_checks | any(. as $c | $pending | index($c) != null)))
+    )
+  ' >/dev/null 2>&1
+}
+
 SECONDS=0
 seen_ok=0
 errors=0
@@ -112,9 +145,18 @@ while [ "$SECONDS" -lt "$MAX_WAIT" ]; do
   [ -n "$json" ] && last_json="$json"
 
   case "$code" in
-    0|20|30|40)
+    0|30|40)
       printf '%s\n' "$json"
       exit "$code"
+      ;;
+    20)
+      if bots_still_pending "$json"; then
+        seen_ok=1
+        errors=0
+      else
+        printf '%s\n' "$json"
+        exit "$code"
+      fi
       ;;
     10)
       seen_ok=1

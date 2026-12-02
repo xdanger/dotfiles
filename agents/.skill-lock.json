@@ -39,23 +39,24 @@
       "updatedAt": "2026-10-09T06:04:06.273Z"
     },
     "cf-cli": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
       "installedAt": "2026-10-17T02:56:32.528Z",
-      "skillFolderHash": "8fc54810c8299bd9926eb86b7ba08f95ad7f1202",
+      "skillFolderHash": "8e399d7a336715d7fbf36b2554c9260591026407",
       "skillPath": "skills/cf-cli/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
-      "updatedAt": "2026-10-31T06:00:11.310Z"
+      "updatedAt": "2026-12-02T22:44:23.070Z"
     },
     "cloudflare": {
-      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
       "installedAt": "2026-10-02T15:34:33.687Z",
-      "skillFolderHash": "6eb1e83fc674d5e52e56b61cf2873aa32eb44317",
+      "skillFolderHash": "4b5c0f2626911f5f97bacfaec57832337941ad54",
       "skillPath": "skills/cloudflare/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
-      "updatedAt": "2026-11-28T16:37:42.257Z"
+      "updatedAt": "2026-12-02T22:44:31.165Z"
     },
     "cloudflare-email-service": {
       "installedAt": "2026-10-02T15:34:33.689Z",
@@ -429,14 +430,14 @@
       "updatedAt": "2026-11-28T16:37:41.309Z"
     },
     "pr-shepherd": {
-      "commit": "b2197cc6b058e5c3e30743410aba8e175d0b68bc",
+      "commit": "7c4dbf69e6414114f6739491bf993249ea4a4cf2",
       "installedAt": "2026-06-13T17:01:51.890Z",
-      "skillFolderHash": "07aeb68801a600e9f376874c71b25a4bc3bd10b2",
+      "skillFolderHash": "ab7332ed01ee6e66a68e7ed94f25efe50fb38b3e",
       "skillPath": "skills/pr-shepherd/SKILL.md",
       "source": "xdanger/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/xdanger/skills.git",
-      "updatedAt": "2026-11-30T20:28:17.329Z"
+      "updatedAt": "2026-12-02T22:44:22.993Z"
     },
     "setup-api-key": {
       "commit": "f828f8ee766036225b64c618fac1202337f5b486",

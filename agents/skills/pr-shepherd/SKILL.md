@@ -45,20 +45,26 @@ saved state.
    - `NOT_ELIGIBLE` — a draft follows the draft rule above; a closed PR is reported, never
      reopened implicitly.
    - `WAITING_CI` — checks are queued/running, automated review bots are still running, or
-     mergeability is computing. Don't
-     poll-spin; run `scripts/wait_for_settle.sh <PR>`. It re-reads the full gate on an
-     interval and returns once the verdict leaves `WAITING_CI`, so new failures, comments,
-     and human gates surface while other checks still run. Choose a `--max-wait` that keeps
-     you responsive to the user. A settled result is the next gate read. Exit `10` only
-     means this call's budget ran out: the output is the last snapshot, so reconcile saved
-     state before continuing.
-   - `NEEDS_WORK` — fix the `blockers[]` (next section), push if needed, and loop. Act even
-     while other checks are still running, but partial results never permit merging.
+     mergeability is computing. Don't poll-spin; run `scripts/wait_for_settle.sh <PR>`. It
+     re-reads the full gate on an interval and returns once the verdict leaves
+     `WAITING_CI`, so new failures, comments, and human gates surface while other checks
+     still run. Choose a `--max-wait` that keeps you responsive to the user. A settled
+     result is the next gate read. Exit `10` only means this call's budget ran out: the
+     output is the last snapshot, so reconcile saved state before continuing.
+   - `NEEDS_WORK` — fix the `blockers[]` (next section), push if needed, and loop. Act
+     immediately on hard CI failures, merge conflicts, or truncation even while other
+     checks run; when `unresolved_review_threads` (without a hard CI failure) surfaces
+     while other automated reviewers are still pending (`reviewBots.pending > 0` or
+     in-flight review checks in `checks.pending_names`), wait for the current review round
+     to finish via `scripts/wait_for_settle.sh --wait-for-bots [--wait-check <name>...]
+<PR>` before pushing so all fixes land in one batched push without waiting on
+     unrelated CI builds. Partial results never permit merging.
    - `BLOCKED_HUMAN` — only a person can clear it (required approval, `ACTION_REQUIRED`
      deployment gate, branch protection). Do everything you can — fixes, replies,
      resolutions — then tell the human exactly what is outstanding.
    - `GREEN` — go to **Merge & cleanup**.
-3. A push changes the head SHA and restarts CI; return to step 1.
+3. After pushing (which changes the head SHA and restarts CI and review bots) or resolving
+   threads without a push, return to step 1.
 
 ## Fixing NEEDS_WORK
 
@@ -81,10 +87,18 @@ and diagnose before editing:
 Disabling a test, weakening an assertion, or suppressing a real warning turns the gate
 green while keeping the bug. Don't.
 
-**`unresolved_review_threads`** — for each `reviewThreads.open_threads[]`, address first,
-then resolve:
+**`unresolved_review_threads`** — honor repository-local review guidelines (e.g.
+`AGENTS.md` severity cutoffs and enabled/disabled review bots) instead of assuming a fixed
+bot set. Address each `reviewThreads.open_threads[]` item before resolving:
 
-- **Actionable suggestion:** make the change, reply citing the commit (§3), resolve (§4).
+- **Round 1:** fix all P0/P1 findings and genuinely high-impact P2 defects in one batched
+  push, reply citing the commit (§3), and resolve (§4).
+- **Round 2+:** fix **P0/P1** defects only (security, auth/trust, crypto, data
+  loss/corruption, concurrency races, crashes, broken tests, required CI failures), reply
+  citing the commit (§3), and resolve (§4).
+- **Non-blocking P2/P3 edge cases & out-of-scope follow-ups:** file (or append to) a GitHub
+  issue, reply on the inline thread linking the issue (§3), and resolve (§4) without
+  pushing an extra commit.
 - **Question:** answer it; resolve only once it is actually answered.
 - **Disagreement:** reply with your reasoning and an alternative. If the reviewer should
   weigh in, leave it open and flag it to the human.
@@ -124,7 +138,8 @@ between iterations.
      updating it and report why instead of failing cleanup.
 5. **Report:** the merge commit, what happened to each branch and worktree, and anything
    skipped or left (a kept long-lived branch, an un-updated dirty or diverged base branch,
-   a local branch with unpushed commits, a thread left open for the reviewer).
+   a local branch with unpushed commits, a thread left open for the reviewer, any follow-up
+   issue filed).
 
 ## Safety rails
 
@@ -153,8 +168,10 @@ Mention these if the user wants to tune behavior:
 - **Long-lived branches:** extra keep-list patterns beyond the built-in set.
 - **Repair rounds:** 5; waiting is tracked separately.
 - **Flake reruns:** one per failing check, then escalate.
-- **Waiting:** `wait_for_settle.sh --interval` (default 10s) and `--max-wait` (default
-  1800s per call); both must be positive. Use `pr_status.sh` for a single read.
+- **Waiting:** `wait_for_settle.sh --interval` (default 10s), `--max-wait` (default 1800s
+  per call; both positive), `--wait-for-bots`, and repeatable `--wait-check <name>` (hold
+  review-thread `NEEDS_WORK` until pending review bots and named review checks settle). Use
+  `pr_status.sh` for a single read.
 - **Required checks:** all checks by default; optionally only branch-protection-required
   ones.
 - **Wait transport:** bounded polling by default. Repo admins on a local host can add
