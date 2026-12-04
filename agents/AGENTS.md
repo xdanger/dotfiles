@@ -71,7 +71,7 @@
 - When opening a ready-for-review PR or marking a draft ready, request review from `apps/copilot-pull-request-reviewer`.
 - Reply to every inline review comment, even one that is not a real bug. Resolve addressed threads with the `resolveReviewThread` mutation via `gh api graphql`.
 - Before merging, wait until all CI checks and automated review bots finish (no pending bot reviewers in `reviewRequests`, no active `chatgpt-codex-connector` `EYES` reaction, and Codex Code + Security reviews not `running`).
-- Merge with a merge commit by default.
+- Squash-merge by default; when the PR has a `merge:` label, follow it instead.
 - After a merge, unless the branch is long-lived, remove its worktree and fast-forward the local default branch to `origin`.
 
 ## Linter Policy
