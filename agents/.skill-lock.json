@@ -20,14 +20,14 @@
   ],
   "skills": {
     "agents": {
-      "commit": "f828f8ee766036225b64c618fac1202337f5b486",
+      "commit": "2a0bc1b03965fc70e6ae1990ccb877da4e2187fe",
       "installedAt": "2026-09-30T01:04:06.997Z",
-      "skillFolderHash": "5ed53af07c6731d4a6d3cc99c3eea4d69d7dbf09",
+      "skillFolderHash": "5f4a1055f75b7b2cac2cccff49ed8303b02d3e5b",
       "skillPath": "agents/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "updatedAt": "2026-11-28T16:37:42.352Z"
+      "updatedAt": "2026-12-05T07:12:00.738Z"
     },
     "audience-aware-comms": {
       "installedAt": "2026-06-13T02:38:45.786Z",
@@ -459,13 +459,14 @@
       "updatedAt": "2026-11-05T12:38:59.351Z"
     },
     "speech-engine": {
+      "commit": "2a0bc1b03965fc70e6ae1990ccb877da4e2187fe",
       "installedAt": "2026-09-30T01:04:07.001Z",
-      "skillFolderHash": "5daea849f2ff42720ebd423ed42f740cecbb6965",
+      "skillFolderHash": "d8cf16227638646ee3c0e4291714793ef0993f34",
       "skillPath": "speech-engine/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "updatedAt": "2026-11-15T02:56:42.595Z"
+      "updatedAt": "2026-12-05T07:12:00.807Z"
     },
     "speech-to-text": {
       "commit": "f828f8ee766036225b64c618fac1202337f5b486",
