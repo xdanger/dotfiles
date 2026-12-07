@@ -51,7 +51,19 @@
 
 [credential "https://huggingface.co"]
     provider = generic
+[url "https://git.tapsvc.com/"]
+	insteadOf = git@git.tapsvc.com:
+	insteadOf = ssh://git@git.tapsvc.com/
+	insteadOf = git@git.gametaptap.com:
+	insteadOf = ssh://git@git.gametaptap.com/
+	insteadOf = https://git.gametaptap.com/
 [credential "https://git.tapsvc.com"]
+	helper =
+	helper = !glab auth git-credential
+[url "https://git.xindong.com/"]
+	insteadOf = git@git.xindong.com:
+	insteadOf = ssh://git@git.xindong.com/
+[credential "https://git.xindong.com"]
 	helper =
 	helper = !glab auth git-credential
 [url "https://github.com/"]
