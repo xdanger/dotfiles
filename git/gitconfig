@@ -54,9 +54,15 @@
 [credential "https://git.tapsvc.com"]
 	helper =
 	helper = !glab auth git-credential
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+	insteadOf = ssh://git@github.com/
 [credential "https://github.com"]
 	helper = 
 	helper = !gh auth git-credential
+[url "https://gist.github.com/"]
+	insteadOf = git@gist.github.com:
+	insteadOf = ssh://git@gist.github.com/
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !gh auth git-credential
