@@ -20,14 +20,14 @@
   ],
   "skills": {
     "agents": {
-      "commit": "2a0bc1b03965fc70e6ae1990ccb877da4e2187fe",
+      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
       "installedAt": "2026-09-30T01:04:06.997Z",
-      "skillFolderHash": "5f4a1055f75b7b2cac2cccff49ed8303b02d3e5b",
+      "skillFolderHash": "48f526602c0658ad146807d6943a7d079c9a3646",
       "skillPath": "agents/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "updatedAt": "2026-12-05T07:12:00.738Z"
+      "updatedAt": "2026-12-09T07:04:55.128Z"
     },
     "audience-aware-comms": {
       "installedAt": "2026-06-13T02:38:45.786Z",
@@ -49,14 +49,14 @@
       "updatedAt": "2026-12-02T22:44:23.070Z"
     },
     "cloudflare": {
-      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
       "installedAt": "2026-10-02T15:34:33.687Z",
-      "skillFolderHash": "4b5c0f2626911f5f97bacfaec57832337941ad54",
+      "skillFolderHash": "d2eb3d50d7472b8c295a125602d1e41d51dd831f",
       "skillPath": "skills/cloudflare/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
-      "updatedAt": "2026-12-02T22:44:31.165Z"
+      "updatedAt": "2026-12-09T07:04:57.033Z"
     },
     "cloudflare-email-service": {
       "installedAt": "2026-10-02T15:34:33.689Z",
@@ -469,14 +469,14 @@
       "updatedAt": "2026-12-05T07:12:00.807Z"
     },
     "speech-to-text": {
-      "commit": "f828f8ee766036225b64c618fac1202337f5b486",
+      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
       "installedAt": "2026-09-30T01:04:07.002Z",
-      "skillFolderHash": "1357522e4dbf17c0b8df54f822ce2f57020cca6f",
+      "skillFolderHash": "3a8935877908372c33538047a5f25ac60184c774",
       "skillPath": "speech-to-text/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "updatedAt": "2026-11-28T16:37:42.473Z"
+      "updatedAt": "2026-12-09T07:04:55.476Z"
     },
     "text-to-speech": {
       "installedAt": "2026-09-30T01:04:07.002Z",
