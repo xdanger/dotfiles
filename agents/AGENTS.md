@@ -12,6 +12,7 @@
 
 - Before proceeding, rephrase my message in natural, idiomatic English in a blockquote (`>`), whatever language I wrote it in, so I can learn from the improvement.
 - Prose is not code. Before writing anything a person or an agent will read — issues, PRs, emails, docs, scheduled tasks, prompts — consider who the reader is, their role, and what they already understand. Say only what that reader needs, in the wording that suits them.
+- When delegating to or notifying another agent, never impose mechanical restrictions (file-scope bans, "don't touch shared code" fences, or prescribed implementation steps); share only the goal and highest-value situational context (e.g., who is working on what), and resolve real conflicts when they occur.
 
 ## Instructions, Skills, and Docs
 
