@@ -20,14 +20,14 @@
   ],
   "skills": {
     "agents": {
-      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+      "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
       "installedAt": "2026-09-30T01:04:06.997Z",
-      "skillFolderHash": "48f526602c0658ad146807d6943a7d079c9a3646",
+      "skillFolderHash": "cd15117ba999a487275c405fa80062f01f12dbfa",
       "skillPath": "agents/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "updatedAt": "2026-12-09T07:04:55.128Z"
+      "updatedAt": "2026-12-20T00:30:37.663Z"
     },
     "audience-aware-comms": {
       "installedAt": "2026-06-13T02:38:45.786Z",
@@ -39,51 +39,54 @@
       "updatedAt": "2026-10-09T06:04:06.273Z"
     },
     "cf-cli": {
-      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
       "installedAt": "2026-10-17T02:56:32.528Z",
-      "skillFolderHash": "8e399d7a336715d7fbf36b2554c9260591026407",
+      "skillFolderHash": "0d6118b868e68067f6f4000426cb77e379f6aa7e",
       "skillPath": "skills/cf-cli/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
-      "updatedAt": "2026-12-02T22:44:23.070Z"
+      "updatedAt": "2026-12-20T00:30:37.686Z"
     },
     "cloudflare": {
-      "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
       "installedAt": "2026-10-02T15:34:33.687Z",
-      "skillFolderHash": "d2eb3d50d7472b8c295a125602d1e41d51dd831f",
+      "skillFolderHash": "da230a3aaaa8e60d0c263495fe5a7179bb806377",
       "skillPath": "skills/cloudflare/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
-      "updatedAt": "2026-12-09T07:04:57.033Z"
+      "updatedAt": "2026-12-20T00:30:37.708Z"
     },
     "cloudflare-email-service": {
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
       "installedAt": "2026-10-02T15:34:33.689Z",
-      "skillFolderHash": "1ac66e9f133725e72cd1bef2bc2b5e75e802fc91",
+      "skillFolderHash": "cd2b6e8f792a9fe7abd9f058c2adf2519a572ed2",
       "skillPath": "skills/cloudflare-email-service/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
-      "updatedAt": "2026-10-28T18:01:27.494Z"
+      "updatedAt": "2026-12-20T00:30:37.713Z"
     },
     "cloudflare-one": {
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
       "installedAt": "2026-10-02T15:34:33.698Z",
-      "skillFolderHash": "55ec81e0b6e4c26906b03c763270ee7367f2d612",
+      "skillFolderHash": "6acbb509c7c616967907b7acfdf2170b94224062",
       "skillPath": "skills/cloudflare-one/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
-      "updatedAt": "2026-11-15T02:56:42.371Z"
+      "updatedAt": "2026-12-20T00:30:37.715Z"
     },
     "cloudflare-one-migrations": {
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
       "installedAt": "2026-10-02T15:34:33.699Z",
-      "skillFolderHash": "c273db61b4290755f6a4c31b01c63d8e0a991a86",
+      "skillFolderHash": "a8e088a2655d2296b260cb5cd6a37a7202dd1c20",
       "skillPath": "skills/cloudflare-one-migrations/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
-      "updatedAt": "2026-10-28T18:01:30.735Z"
+      "updatedAt": "2026-12-20T00:30:37.718Z"
     },
     "deep-dive": {
       "installedAt": "2026-06-13T03:00:27.799Z",
@@ -95,13 +98,14 @@
       "updatedAt": "2026-09-13T05:37:25.416Z"
     },
     "dubbing": {
+      "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
       "installedAt": "2026-09-30T01:04:06.999Z",
-      "skillFolderHash": "adf0768273be39de6a8d1ce6d7d56654e92ad777",
+      "skillFolderHash": "1325db2fbd89a789570dc8d0331c434c13cdf8bc",
       "skillPath": "dubbing/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "updatedAt": "2026-10-23T09:02:21.170Z"
+      "updatedAt": "2026-12-20T00:30:37.667Z"
     },
     "durable-objects": {
       "installedAt": "2026-10-02T15:34:33.700Z",
@@ -137,8 +141,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-approval.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.416Z",
-      "wellKnownDigest": "sha256:cae764fd6dbebb486520f84929f51215c03f5d56c444e804312398c91ed55c04"
+      "updatedAt": "2026-12-20T00:30:36.159Z",
+      "wellKnownDigest": "sha256:bebbc3226c6f5d769f2250387a88547aa18a6c0e44f4ac9fb5aec71c83387cbe"
     },
     "lark-apps": {
       "installedAt": "2026-06-25T16:46:17.631Z",
@@ -147,8 +151,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-apps.tar.gz",
-      "updatedAt": "2026-11-05T12:38:55.119Z",
-      "wellKnownDigest": "sha256:31c131edb26dcc4fcdca598f292c5330af02ff7c777ef2f93c2ef4b9fa0be515"
+      "updatedAt": "2026-12-20T00:30:36.175Z",
+      "wellKnownDigest": "sha256:cbee792b3bb0fd41c673fd409011dd97b871495739c30ed167b7c44dc33fbea0"
     },
     "lark-attendance": {
       "installedAt": "2026-05-18T04:34:00.074Z",
@@ -157,8 +161,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-attendance.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.426Z",
-      "wellKnownDigest": "sha256:7b08493c9c9ebf446262458abf754c5a11aff7992457995e2d6c342ed20a132a"
+      "updatedAt": "2026-12-20T00:30:36.176Z",
+      "wellKnownDigest": "sha256:e283b974584c462929b688c94ca372b7ae1c7e10c34336359014977fd32f11a3"
     },
     "lark-base": {
       "installedAt": "2026-04-01T15:50:08.850Z",
@@ -167,8 +171,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-base.tar.gz",
-      "updatedAt": "2026-11-05T12:38:52.581Z",
-      "wellKnownDigest": "sha256:57c1a216febcdad00ffbf81b0512f0cefdaeb70a6f0c91010a3408f11cdd6991"
+      "updatedAt": "2026-12-20T00:30:36.183Z",
+      "wellKnownDigest": "sha256:a39e6f47aace929e12eb11aa80dccb0a489a7b8c69c3ab0608a4f099aa067262"
     },
     "lark-calendar": {
       "installedAt": "2026-04-01T15:50:10.125Z",
@@ -177,8 +181,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-calendar.tar.gz",
-      "updatedAt": "2026-11-05T12:38:52.650Z",
-      "wellKnownDigest": "sha256:e4782a03d52aef57fb0db770219c929df3e9c194d289277eab0b169606eec410"
+      "updatedAt": "2026-12-20T00:30:36.188Z",
+      "wellKnownDigest": "sha256:48ed5a5fbef31b8b940ac824c705719d32bedd09291247c82978f71d5bf75376"
     },
     "lark-contact": {
       "installedAt": "2026-04-01T15:50:11.228Z",
@@ -187,8 +191,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-contact.tar.gz",
-      "updatedAt": "2026-11-05T12:38:52.681Z",
-      "wellKnownDigest": "sha256:2b056de8741eec24a67f4251765d440614f02984ead54b9944d505c8e32e6f81"
+      "updatedAt": "2026-12-20T00:30:36.193Z",
+      "wellKnownDigest": "sha256:4042276859d179e26ff0a82bb871f486a73d18c3ae45a2bb4425ee162b68398a"
     },
     "lark-doc": {
       "installedAt": "2026-04-01T15:50:12.644Z",
@@ -197,8 +201,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-doc.tar.gz",
-      "updatedAt": "2026-11-05T12:38:52.761Z",
-      "wellKnownDigest": "sha256:a39627d32fb850951bb8e7e3621c6a0bed9c29532a9f880dc0389f00b7202444"
+      "updatedAt": "2026-12-20T00:30:36.197Z",
+      "wellKnownDigest": "sha256:465aedd3c77025d84b04d8629f133a713e2dfaa8d305f2d77909673298562c50"
     },
     "lark-drive": {
       "installedAt": "2026-04-01T15:50:13.472Z",
@@ -207,8 +211,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-drive.tar.gz",
-      "updatedAt": "2026-11-05T12:38:53.035Z",
-      "wellKnownDigest": "sha256:fb5eccd2f0cf48e038f52a7bb4b6d3eda28f573b2b56ddf0215b0cd2b2db7145"
+      "updatedAt": "2026-12-20T00:30:36.210Z",
+      "wellKnownDigest": "sha256:1689c968a8ef2d9ad30929a96bb42793c6fb217156a735a98cf5c846a7c483b1"
     },
     "lark-event": {
       "installedAt": "2026-04-01T15:50:14.386Z",
@@ -217,8 +221,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-event.tar.gz",
-      "updatedAt": "2026-11-05T12:38:53.098Z",
-      "wellKnownDigest": "sha256:e13785f34b08ccff78bcada3ae597b5e1f0c282370824192f2f67d3cecc3629e"
+      "updatedAt": "2026-12-20T00:30:36.215Z",
+      "wellKnownDigest": "sha256:707b5ae30a50178b3c8932676c74ee87b90a7874dbda1c193f32d24931f1cfcc"
     },
     "lark-im": {
       "installedAt": "2026-04-01T15:50:15.279Z",
@@ -227,8 +231,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-im.tar.gz",
-      "updatedAt": "2026-11-05T12:38:53.421Z",
-      "wellKnownDigest": "sha256:a64714079760310fa712db512a91eabeb4fe5d03131e77ce5040de8369e11eb6"
+      "updatedAt": "2026-12-20T00:30:36.226Z",
+      "wellKnownDigest": "sha256:9aca0127f38db8487faf4162d8302f5af173eaa6064f38d8621a240869d4a7ed"
     },
     "lark-mail": {
       "installedAt": "2026-04-01T15:50:16.722Z",
@@ -237,8 +241,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-mail.tar.gz",
-      "updatedAt": "2026-11-05T12:38:53.621Z",
-      "wellKnownDigest": "sha256:63360c44f9335d4d6028e45dbeb50e97e21ec5eaa6ac10cd62ceebd10eb2369e"
+      "updatedAt": "2026-12-20T00:30:36.235Z",
+      "wellKnownDigest": "sha256:c4b6c92d72bc20bbb76f13308024528c37dcd6694e47e4cee67ce8c5db665483"
     },
     "lark-markdown": {
       "installedAt": "2026-05-18T04:34:00.079Z",
@@ -247,8 +251,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-markdown.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.464Z",
-      "wellKnownDigest": "sha256:1bb0cc8e55491f3137039b8328eeb5ad72ef2842c47ab0598cbb079165552f6c"
+      "updatedAt": "2026-12-20T00:30:36.238Z",
+      "wellKnownDigest": "sha256:83e428e660f9341273db91f725da337ad48658e909920de5a80a9285ef224fec"
     },
     "lark-meeting": {
       "installedAt": "2026-09-02T06:04:27.406Z",
@@ -257,8 +261,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-meeting.tar.gz",
-      "updatedAt": "2026-11-05T12:38:55.269Z",
-      "wellKnownDigest": "sha256:28be4a01131f0b174a012147fa664c72655fdc12abc92c6bf7f5abac76e1cea4"
+      "updatedAt": "2026-12-20T00:30:36.244Z",
+      "wellKnownDigest": "sha256:988eb1db973c71c15e6936c2b0cd4bbe18a02d043b5b5104022d6a52a6362851"
     },
     "lark-minutes": {
       "installedAt": "2026-04-01T15:50:17.630Z",
@@ -277,8 +281,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-note.tar.gz",
-      "updatedAt": "2026-11-05T12:38:55.130Z",
-      "wellKnownDigest": "sha256:4dd4e9b238ab1ed0bee5b192dc20195fd25e452447b6bf66b8308a314d89f8a3"
+      "updatedAt": "2026-12-20T00:30:36.246Z",
+      "wellKnownDigest": "sha256:e680d311199ccf27697683d94cf5bb0fe26a12a16a9ee6806d21115d11d095ca"
     },
     "lark-okr": {
       "installedAt": "2026-05-18T04:34:00.079Z",
@@ -287,8 +291,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-okr.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.592Z",
-      "wellKnownDigest": "sha256:95be6b687fc7320139a3ec1d5c79efce6d3e52f1683d9a5141a35e39c49b4967"
+      "updatedAt": "2026-12-20T00:30:36.250Z",
+      "wellKnownDigest": "sha256:dabc40b62970520339fad478960f422fa99b79212b5df4a55a1cf3bacdc57d29"
     },
     "lark-openapi-explorer": {
       "installedAt": "2026-04-01T15:50:19.016Z",
@@ -297,8 +301,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-openapi-explorer.tar.gz",
-      "updatedAt": "2026-11-05T12:38:53.655Z",
-      "wellKnownDigest": "sha256:001092a99094c6140f5926cbe38e28cb271e23fb46c6ef986838fecc1a823f03"
+      "updatedAt": "2026-12-20T00:30:36.252Z",
+      "wellKnownDigest": "sha256:6d28cd382a19b9a12861da5e6d5342e3cd01162f935653a99e8fb0826abd49e0"
     },
     "lark-shared": {
       "installedAt": "2026-04-01T15:50:20.533Z",
@@ -307,8 +311,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-shared.tar.gz",
-      "updatedAt": "2026-11-05T12:38:53.712Z",
-      "wellKnownDigest": "sha256:06dd70224e16dc205d68e9b24a91e1191dd484733a0894d2b51e23897cba601f"
+      "updatedAt": "2026-12-20T00:30:36.254Z",
+      "wellKnownDigest": "sha256:85138be1aa15af4b37088218693094595f50fbb7f2cfcbb5932497ca03e92a8a"
     },
     "lark-sheets": {
       "installedAt": "2026-04-01T15:50:21.514Z",
@@ -317,8 +321,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-sheets.tar.gz",
-      "updatedAt": "2026-11-05T12:38:53.931Z",
-      "wellKnownDigest": "sha256:4b80812d3e5b7ddea3be21a79ec51fa3e6c58793c99a83aaf704985f8ef223a2"
+      "updatedAt": "2026-12-20T00:30:36.263Z",
+      "wellKnownDigest": "sha256:570254fc9188fec39b0ccbd061418a104537a6b95427d62d1b229f3f5fa90c74"
     },
     "lark-skill-maker": {
       "installedAt": "2026-04-01T15:50:22.416Z",
@@ -327,8 +331,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-skill-maker.tar.gz",
-      "updatedAt": "2026-11-05T12:38:53.944Z",
-      "wellKnownDigest": "sha256:6fde1af44031454c7bfe8f3d6ed92e3c57149627b8be767c66f9184c17aea0ed"
+      "updatedAt": "2026-12-20T00:30:36.264Z",
+      "wellKnownDigest": "sha256:e528ddf54014a4b151eed80f6473b55184ceff381c95d4220a06103c1ca98a37"
     },
     "lark-slides": {
       "installedAt": "2026-05-18T04:34:00.082Z",
@@ -337,8 +341,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-slides.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.828Z",
-      "wellKnownDigest": "sha256:5544b02b1c955524258b292fa5c264043303c1148e42591655576ca4d0ae1c77"
+      "updatedAt": "2026-12-20T00:30:36.273Z",
+      "wellKnownDigest": "sha256:197051618198676a6a91eadd084cd6fd91b92e2164ed9d859869cbab64648efd"
     },
     "lark-task": {
       "installedAt": "2026-04-01T15:50:23.342Z",
@@ -347,8 +351,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-task.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.041Z",
-      "wellKnownDigest": "sha256:db223c049be756342b8b78f14349c0e6869307912ebc1b88654cfebf0febcb2c"
+      "updatedAt": "2026-12-20T00:30:36.277Z",
+      "wellKnownDigest": "sha256:6d2aa66431d4c0ba270df2d3e2b69538ca6f0cdaa5ac6b35f706d85803a2d499"
     },
     "lark-vc": {
       "installedAt": "2026-04-01T15:50:24.784Z",
@@ -377,8 +381,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-whiteboard.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.234Z",
-      "wellKnownDigest": "sha256:463e0101f273f5f590dadcba6c59b70144c4b9530399b0ecf59043d89b4b176f"
+      "updatedAt": "2026-12-20T00:30:36.283Z",
+      "wellKnownDigest": "sha256:aadef94903f8d3c2cbab681892834582a5808156affa53fa98bf20e4e3332960"
     },
     "lark-wiki": {
       "installedAt": "2026-04-01T15:50:26.570Z",
@@ -387,8 +391,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-wiki.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.300Z",
-      "wellKnownDigest": "sha256:575ad060efc74ab127fb555f7a6793412f50f6268ad76025c3abca44be5b0528"
+      "updatedAt": "2026-12-20T00:30:36.288Z",
+      "wellKnownDigest": "sha256:5181411003b31af15b0b7a5a4a01b5643f85c2b8d1d2b7b1af9b12cd37e23885"
     },
     "lark-workflow-meeting-summary": {
       "installedAt": "2026-04-01T15:50:27.293Z",
@@ -397,8 +401,8 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-workflow-meeting-summary.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.312Z",
-      "wellKnownDigest": "sha256:ed0ec771921abc4c8e587e88e3e4620614ebf564c12bd5023a36fb9dde82e533"
+      "updatedAt": "2026-12-20T00:30:36.289Z",
+      "wellKnownDigest": "sha256:1b75d9ba1fe0bed01f2eb2abe624652edf74fc42f0307a0f2d55baaf30785e27"
     },
     "lark-workflow-standup-report": {
       "installedAt": "2026-04-01T15:50:28.173Z",
@@ -407,27 +411,28 @@
       "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
       "sourceType": "well-known",
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-workflow-standup-report.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.323Z",
-      "wellKnownDigest": "sha256:b5e2f1365049d06035f374f06041a396da989819c3a6ad84e9b221ae31af0f01"
+      "updatedAt": "2026-12-20T00:30:36.291Z",
+      "wellKnownDigest": "sha256:abc986c67ee8f3d695efaa99b6256f4387067d10631d93cd358edae9e6e44cd0"
     },
     "music": {
+      "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
       "installedAt": "2026-09-30T01:04:07.000Z",
-      "skillFolderHash": "d781a92a35ef506bf1e6cdeb0b50c3df40c6a100",
+      "skillFolderHash": "50b9a974e8c995af249205cfa8917923aab8489d",
       "skillPath": "music/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "updatedAt": "2026-10-23T09:02:27.356Z"
+      "updatedAt": "2026-12-20T00:30:37.669Z"
     },
     "playwright-cli": {
-      "commit": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+      "commit": "d699ce8a1bab86b75e25caf3c465b821b1ca24a1",
       "installedAt": "2026-02-16T03:32:31.689Z",
-      "skillFolderHash": "0cc4729ee620ed1deff6630aa439ace9c0980849",
+      "skillFolderHash": "8ab5bb5ee5954f2f8f4317209b2a08c4a0a530e2",
       "skillPath": "skills/playwright-cli/SKILL.md",
       "source": "microsoft/playwright-cli",
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/playwright-cli.git",
-      "updatedAt": "2026-11-28T16:37:41.309Z"
+      "updatedAt": "2026-12-20T00:30:37.749Z"
     },
     "pr-shepherd": {
       "commit": "7c4dbf69e6414114f6739491bf993249ea4a4cf2",
@@ -469,14 +474,14 @@
       "updatedAt": "2026-12-05T07:12:00.807Z"
     },
     "speech-to-text": {
-      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+      "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
       "installedAt": "2026-09-30T01:04:07.002Z",
-      "skillFolderHash": "3a8935877908372c33538047a5f25ac60184c774",
+      "skillFolderHash": "39a3b2f64b758702713f3d9d500e499f205304ec",
       "skillPath": "speech-to-text/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "updatedAt": "2026-12-09T07:04:55.476Z"
+      "updatedAt": "2026-12-20T00:30:37.672Z"
     },
     "text-to-speech": {
       "installedAt": "2026-09-30T01:04:07.002Z",
@@ -507,13 +512,14 @@
       "updatedAt": "2026-12-02T07:13:31.290Z"
     },
     "voice-changer": {
+      "commit": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
       "installedAt": "2026-09-30T01:04:07.003Z",
-      "skillFolderHash": "b1673760d6bbdf105469467e8c198172af0a67f7",
+      "skillFolderHash": "bf2447606003b81e6508924e6450033bc72df438",
       "skillPath": "voice-changer/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "updatedAt": "2026-11-15T02:56:42.792Z"
+      "updatedAt": "2026-12-20T00:30:37.683Z"
     },
     "voice-isolator": {
       "installedAt": "2026-09-30T01:04:07.003Z",
@@ -534,22 +540,24 @@
       "updatedAt": "2026-10-28T18:01:35.628Z"
     },
     "workers-best-practices": {
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
       "installedAt": "2026-10-02T15:34:33.704Z",
-      "skillFolderHash": "82b367b39fd2b7fe77bd2859bd09b3cff80907c9",
+      "skillFolderHash": "072d5652eb54872cb12be665e03b372ac8ff4fcc",
       "skillPath": "skills/workers-best-practices/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
-      "updatedAt": "2026-11-15T02:56:42.449Z"
+      "updatedAt": "2026-12-20T00:30:37.721Z"
     },
     "wrangler": {
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
       "installedAt": "2026-08-19T18:08:38.308Z",
-      "skillFolderHash": "a008bb54eab6653272b18ee0f74ba656bb19ac8d",
+      "skillFolderHash": "a54a927ec27636754195222ccb60e762eb5c768a",
       "skillPath": "skills/wrangler/SKILL.md",
       "source": "cloudflare/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
-      "updatedAt": "2026-10-28T18:01:24.243Z"
+      "updatedAt": "2026-12-20T00:30:37.742Z"
     }
   },
   "version": 3
