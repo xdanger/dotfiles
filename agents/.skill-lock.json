@@ -29,15 +29,6 @@
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
       "updatedAt": "2026-12-20T00:30:37.663Z"
     },
-    "audience-aware-comms": {
-      "installedAt": "2026-06-13T02:38:45.786Z",
-      "skillFolderHash": "4ff10e249680ab8120e564bf00b6a97071eef315",
-      "skillPath": "skills/audience-aware-comms/SKILL.md",
-      "source": "xdanger/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/xdagner/skills.git",
-      "updatedAt": "2026-10-09T06:04:06.273Z"
-    },
     "cf-cli": {
       "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
       "installedAt": "2026-10-17T02:56:32.528Z",
@@ -133,6 +124,16 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/herdrdev/herdr.git",
       "updatedAt": "2026-10-18T02:26:37.742Z"
+    },
+    "human-comms": {
+      "commit": "72319c41c788c807be463bf7740933dff67dabec",
+      "installedAt": "2026-12-21T19:18:47.426Z",
+      "skillFolderHash": "b470ae5a0048cfc91b577e1019b95256eb2b1e0b",
+      "skillPath": "skills/human-comms/SKILL.md",
+      "source": "xdanger/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/xdanger/skills.git",
+      "updatedAt": "2026-12-21T19:18:47.426Z"
     },
     "lark-approval": {
       "installedAt": "2026-05-18T04:34:00.070Z",
@@ -482,6 +483,16 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
       "updatedAt": "2026-12-20T00:30:37.672Z"
+    },
+    "tech-comms": {
+      "commit": "72319c41c788c807be463bf7740933dff67dabec",
+      "installedAt": "2026-12-21T19:18:48.954Z",
+      "skillFolderHash": "c563c03fa6040a3b5a20d1abc23d47e43523ae0f",
+      "skillPath": "skills/tech-comms/SKILL.md",
+      "source": "xdanger/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/xdanger/skills.git",
+      "updatedAt": "2026-12-21T19:18:48.954Z"
     },
     "text-to-speech": {
       "installedAt": "2026-09-30T01:04:07.002Z",
