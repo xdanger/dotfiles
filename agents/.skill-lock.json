@@ -265,16 +265,6 @@
       "updatedAt": "2026-12-20T00:30:36.244Z",
       "wellKnownDigest": "sha256:988eb1db973c71c15e6936c2b0cd4bbe18a02d043b5b5104022d6a52a6362851"
     },
-    "lark-minutes": {
-      "installedAt": "2026-04-01T15:50:17.630Z",
-      "skillFolderHash": "",
-      "source": "open.feishu.cn",
-      "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
-      "sourceType": "well-known",
-      "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-minutes.tar.gz",
-      "updatedAt": "2026-11-05T12:38:53.638Z",
-      "wellKnownDigest": "sha256:8769207335799f4a7749ae4b0907dd1fbb4767d351156e53f0731dbc1f16f0e9"
-    },
     "lark-note": {
       "installedAt": "2026-06-25T16:46:17.635Z",
       "skillFolderHash": "",
@@ -354,26 +344,6 @@
       "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-task.tar.gz",
       "updatedAt": "2026-12-20T00:30:36.277Z",
       "wellKnownDigest": "sha256:6d2aa66431d4c0ba270df2d3e2b69538ca6f0cdaa5ac6b35f706d85803a2d499"
-    },
-    "lark-vc": {
-      "installedAt": "2026-04-01T15:50:24.784Z",
-      "skillFolderHash": "",
-      "source": "open.feishu.cn",
-      "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
-      "sourceType": "well-known",
-      "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-vc.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.053Z",
-      "wellKnownDigest": "sha256:e454e5d6fed0d999a3856db8b86c09736d987dc7d3d5f5f652ef5c2388f77c8e"
-    },
-    "lark-vc-agent": {
-      "installedAt": "2026-05-18T04:34:00.083Z",
-      "skillFolderHash": "",
-      "source": "open.feishu.cn",
-      "sourceBaseUrl": "https://open.feishu.cn/lark-cli/skills/regular",
-      "sourceType": "well-known",
-      "sourceUrl": "https://open.feishu.cn/lark-cli/skills/regular/.well-known/agent-skills/lark-vc-agent.tar.gz",
-      "updatedAt": "2026-11-05T12:38:54.838Z",
-      "wellKnownDigest": "sha256:11e9952169b149c68e84071e8c23b3a81436ef2aca171900a1db4cc2876af4ea"
     },
     "lark-whiteboard": {
       "installedAt": "2026-04-01T15:50:25.690Z",
