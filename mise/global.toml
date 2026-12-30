@@ -29,7 +29,7 @@ cursor-agent = { version = "latest", bin_path = "dist-package", strip_components
 delta = "latest"
 deno = "latest"
 direnv = "latest"
-gcloud = "latest"
+gcloud = { version = "latest", depends = ["python"] }
 gh = "latest"
 "github:gitkraken/gk-cli" = "latest"
 "github:so-fancy/diff-so-fancy" = "latest"
@@ -52,7 +52,7 @@ pi = "latest"
 "pipx:trash-cli" = { version = "latest", depends = ["python", "uv"] }
 playwright = "latest"
 pnpm = "latest"
-python = "latest"
+python = ["latest", "3.14"]
 rclone = "latest"
 ruby = "latest"
 rust = "latest"
