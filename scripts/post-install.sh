@@ -72,7 +72,10 @@ elif command -v pacman >/dev/null 2>&1; then
     # `pacman -T` exits 127 when some packages are missing; any other failure
     # means the query itself failed
     if ((missing_status == 127)); then
-      mapfile -t missing_pkgs <<<"$missing_output"
+      missing_pkgs=()
+      while IFS= read -r pkg; do
+        missing_pkgs+=("$pkg")
+      done <<<"$missing_output"
       sudo pacman -S --needed --noconfirm "${missing_pkgs[@]}"
     elif ((missing_status != 0)); then
       exit "$missing_status"
