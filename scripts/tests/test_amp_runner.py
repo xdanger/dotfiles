@@ -39,6 +39,9 @@ class AmpRunnerTest(unittest.TestCase):
                 text=True,
             )
             calls = log.read_text().splitlines() if log.exists() else []
+            for i, arg in enumerate(calls):
+                if arg == "--dir":
+                    self.assertTrue(Path(calls[i + 1]).is_dir(), calls[i + 1])
             return result, [c.replace(str(home), "~") for c in calls]
 
     def test_serves_only_present_directories(self):
@@ -73,15 +76,17 @@ class AmpRunnerTest(unittest.TestCase):
     def test_serves_lowercase_dropbox(self):
         result, calls = self.run_runner(["Work", "dropbox/@veronica"])
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(calls[6:8], ["--dir", "~/dropbox/@veronica"])
+        # On case-insensitive volumes the first candidate, Dropbox, also exists.
+        self.assertEqual(calls.count("--dir"), 1)
+        self.assertEqual(calls[calls.index("--dir") + 1].lower(), "~/dropbox/@veronica")
 
     def test_skips_directories_resolving_to_one_already_served(self):
         result, calls = self.run_runner(
-            ["repos", "Dropbox/@xdanger"], links={"dropbox": "Dropbox"}
+            ["Work", ".dotfiles"], links={".dotlocal": ".dotfiles"}
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(calls.count("~/Dropbox/@xdanger"), 1)
-        self.assertNotIn("~/dropbox/@xdanger", calls)
+        self.assertEqual(calls.count("~/.dotfiles"), 1)
+        self.assertNotIn("~/.dotlocal", calls)
         self.assertIn("skipping duplicate directory", result.stderr)
 
     def test_exits_config_error_when_nothing_exists(self):
