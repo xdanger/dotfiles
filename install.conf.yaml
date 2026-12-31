@@ -29,9 +29,6 @@
     ~/.config/mise/config.toml: "mise/global.toml"
     ~/.config/nvim: "nvim"
     ~/.config/ranger: "ranger"
-    ~/.config/systemd/user/amp-runner.service:
-      if: '[ "$(uname -s)" = Linux ]'
-      path: "systemd/user/amp-runner.service"
     ~/.config/systemd/user/codex-trash-watchdog.service: "systemd/user/codex-trash-watchdog.service"
     ~/.config/systemd/user/codex-trash-watchdog.timer: "systemd/user/codex-trash-watchdog.timer"
     ~/.config/systemd/user/herdr-server.service:
