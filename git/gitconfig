@@ -89,8 +89,5 @@
 	helper = !/Users/xdanger/.local/bin/origin credential-helper
 [lfs]
 	sshtransfer = never
-[credential "https://ampcode.com/"]
-	helper = 
-	helper = !amp git-credential-helper
 [credential "https://git.heroku.com"]
 	helper = !heroku git:credentials
