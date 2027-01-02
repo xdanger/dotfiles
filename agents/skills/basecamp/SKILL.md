@@ -127,9 +127,9 @@ where supported.
   `basecamp url parse "<url>" --json`. Only trust URLs from a known Basecamp
   host. Read-only commands whose leaf help explicitly accepts `<id|url>` may
   consume the trusted URL directly.
-- Comments are flat. A reply is posted to the parent recording, never to a
-  comment ID. For a comment URL, use `comments show` or `comments thread` to get
-  `reply_target` when context matters.
+- To answer a comment, use `comments reply <comment-id|url>`, which shows it above
+  yours. `comments create` takes an item, never a comment ID. `comments thread`
+  gives the context.
 - Respect project context. Before assuming a project, run
   `basecamp config show --json`: its `project_id` is the effective value across
   flags, env and every config layer, with its source. Do not read
@@ -137,19 +137,19 @@ where supported.
   pass `--in <project>` or the scope shown by leaf help.
 - Use non-interactive output for agent work. Do not allow an ambiguous picker to
   block execution.
-- When a result reports content or description attachments, download and inspect
-  them; images often hold the task's context.
-- A move into another container prints the item's new ID; use it afterwards,
-  since the old ID stops taking writes. A copy prints its own ID. Never repeat a
-  copy: Basecamp files it in the background, so a copy that is still running or
-  lost its answer may already exist. Check with `basecamp filings show <id>`
-  or the hint it printed.
-- To edit a message or document (`files update`), pass `--content-version` with
+- Inspect files attached to items or posted in chat and Ping lines, which often
+  hold context: `basecamp attachments download <id|url>`.
+- `basecamp move` and `basecamp copy` take any item's ID or URL. A move into
+  another container prints a new ID; use it, since the old one stops taking
+  writes. Never repeat a copy: it runs in the background, so one still running
+  or without an answer may already exist. Check with
+  `basecamp filings show <id>` or the hint it printed.
+- To edit a comment, message or document (`files update`), pass `--content-version` with
   the `content_version` of the read your new text was built from. Never read it
   again just to get a version: a fresh one always matches, and the update then
-  overwrites whatever a person saved since. On a conflict nothing was saved:
+  overwrites anything saved since. On a conflict nothing was saved:
   read it again, rebuild your change on what is there now, and send that
-  read's version. Pass `--overwrite` instead only when asked to replace it
+  read's version. Pass `--overwrite` only when asked to replace it
   whatever it says now.
 - Follow the installed command's help over examples remembered from earlier CLI
   versions.
@@ -185,12 +185,12 @@ and `--page N` requests one page (most lists accept only page 1), but individual
 mutually exclusive combinations are rejected.
 
 The account-wide `basecamp timeline` reads one day, even with `--all`. For a
-roundup of several days or weeks, read them all at once with
+roundup of days or weeks, use `--since 4w --all` or
 `--since YYYY-MM-DD --until YYYY-MM-DD --all`: both days are included, up to
 three months apart. Busy accounts can have tens of thousands of events: run it
-once without `--all` first, and its `notice` says how many there are. If that's
-too many for one read, use `--page 1`, `--page 2` and so on instead of `--all`,
-until a page comes back empty.
+without `--all` first; its `notice` says how many. If that's too many, read
+`--page 1`, `--page 2` and so on until one is empty. `--projects` and `--people`
+narrow it; `--in` and `--person` take no dates.
 
 Named identities use profiles. Select one with global `--profile <name>` or
 `BASECAMP_PROFILE=<name>`; do not silently switch profiles or default accounts.
@@ -204,15 +204,15 @@ fragment points at a comment, `comment_id`.
 basecamp url parse "https://3.basecamp.com/0000123/buckets/456/todos/789" --json
 ```
 
-For replies, fetch reply-ready context rather than posting to the fragment ID:
+To answer a comment, read its discussion, then reply to it:
 
 ```bash
 basecamp comments thread "<comment-url>" --json
-# Post to .data.reply_target.recording_id
+basecamp comments reply "<comment-url>" "text"
 ```
 
-Use `comments show` when only the cheap reply target and mention atoms are
-needed; use `comments thread` when surrounding discussion matters.
+In a chat or ping, reply with `chat reply <line-id|url> "text"`. A line that is
+a reply carries the line it answers in `original`.
 
 ## Pings
 
@@ -270,8 +270,8 @@ basecamp projects wallpaper mode fill --in "<project>" --json
 basecamp projects wallpaper remove --in "<project>" --json
 ```
 
-- People and personal assistants follow project-edit permissions. Shared
-  agents are refused (403); do not retry or route around that refusal.
+- People and agents who can edit the project can change its wallpaper. Others
+  get 403; do not retry or route around that refusal.
 - The CLI checks the file's size and MIME hint before uploading; leaf help
   names the limits. Server image validations still apply. `--mode` is `fill`
   or `tile`, and leaving it out keeps the current mode.
@@ -384,8 +384,8 @@ EOF
 With `--format html` nothing is embedded for you: run
 `basecamp embeds create <url> --json` and put its `attachment` tag in the HTML.
 
-Mentions need no HTML. For deterministic ones, use the syntax people and
-comment results print, such as `[@Name](mention:SGID)`; leaf help says where
+Mentions need no HTML. For deterministic ones, use `[@Name](person:ID)` with an
+id from `people list`, or the syntax comment results print; leaf help says where
 mentions work.
 
 ## Errors and recovery
@@ -433,6 +433,6 @@ and do not expand the user's requested scope.
 
 ## Schedule options
 
-`schedule create/update`: `--highlight=false` / `--join-url=""` clears; omitted
-flags preserve on update. Read join links as `join_url`. Create `--draft` saves
-unpublished; publish via the returned Basecamp link.
+`--highlight=false` / `--join-url=""` clears; update keeps omitted flags. Read
+join links as `join_url`. Publish a `create --draft` from its link. Repeating:
+`create --repeat "every week"`; `update --date` (`--future`: later dates too).
